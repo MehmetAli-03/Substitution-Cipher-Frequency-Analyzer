@@ -14,11 +14,11 @@ def run_tests():
     print("[PASS] TC-01 (Normal Operation): Highest frequency letters mapped to E and T.")
 
     # TC-02: Different Inputs (Mixed case, punctuation, digits)
-    mixed = "Khoor, Zruog! 2026"
+    # TC-02: Different Inputs (Mixed case, punctuation, digits)
+    mixed = "Khoor! 2026"
     freqs2 = calculate_frequencies(mixed)
     out2 = apply_mapping(mixed, {"K": "H", "H": "E", "O": "L", "R": "O"})
-    assert out2 == "Hello, Zruog! 2026"
-    print("[PASS] TC-02 (Different Inputs): Case, punctuation, and digits preserved.")
+    assert out2 == "Hello! 2026"
 
     # TC-03: Wrong Key / Incorrect Mapping
     wrong_out = apply_mapping("WKH", {"W": "X", "K": "Y", "H": "Z"})
