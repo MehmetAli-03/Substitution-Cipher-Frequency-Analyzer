@@ -67,7 +67,39 @@ def run_tests():
     except ValueError:
         print("[PASS] TC-09: Special Characters Only")
 
-    print("\nAll 9 test cases completed successfully.")
+    # TC-10: Uppercase Preservation
+    upper_out = apply_mapping("HELLO", {"H": "A", "E": "B", "L": "C", "O": "D"})
+    assert upper_out == "ABCCD"
+    print("[PASS] TC-10: Uppercase Preservation")
+
+    # TC-11: Lowercase Preservation
+    lower_out = apply_mapping("hello", {"H": "A", "E": "B", "L": "C", "O": "D"})
+    assert lower_out == "abccd"
+    print("[PASS] TC-11: Lowercase Preservation")
+
+    # TC-12: Punctuation and Unmapped Characters
+    special_out = apply_mapping("H!Z 123", {"H": "A"})
+    assert special_out == "A!Z 123"
+    print("[PASS] TC-12: Punctuation and Unmapped Characters")
+
+        # TC-13: Frequency Count Accuracy
+    freq_count = calculate_frequencies("AAAABB")
+    assert freq_count[0][0] == "A"
+    assert freq_count[0][1] == 4
+    print("[PASS] TC-13: Frequency Count Accuracy")
+
+    # TC-14: Frequency Percentage Accuracy
+    freq_percentage = calculate_frequencies("AAAB")
+    assert freq_percentage[0][2] == 75.0
+    print("[PASS] TC-14: Frequency Percentage Accuracy")
+
+    # TC-15: Frequency Sorting
+    sorted_freq = calculate_frequencies("AABBBCCC")
+    assert sorted_freq[0][1] == 3
+    print("[PASS] TC-15: Frequency Sorting")
+
+
+    print("\nAll 15 test cases completed successfully.")
 
 
 if __name__ == "__main__":
