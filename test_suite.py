@@ -67,7 +67,23 @@ def run_tests():
     except ValueError:
         print("[PASS] TC-09: Special Characters Only")
 
-    print("\nAll 9 test cases completed successfully.")
+    # TC-10: Uppercase Preservation
+    upper_out = apply_mapping("HELLO", {"H": "A", "E": "B", "L": "C", "O": "D"})
+    assert upper_out == "ABCCD"
+    print("[PASS] TC-10: Uppercase Preservation")
+
+    # TC-11: Lowercase Preservation
+    lower_out = apply_mapping("hello", {"H": "A", "E": "B", "L": "C", "O": "D"})
+    assert lower_out == "abccd"
+    print("[PASS] TC-11: Lowercase Preservation")
+
+    # TC-12: Punctuation and Unmapped Characters
+    special_out = apply_mapping("H!Z 123", {"H": "A"})
+    assert special_out == "A!Z 123"
+    print("[PASS] TC-12: Punctuation and Unmapped Characters")
+
+
+    print("\nAll 12 test cases completed successfully.")
 
 
 if __name__ == "__main__":
